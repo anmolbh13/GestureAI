@@ -1,17 +1,19 @@
 # GestureAI – Real-Time Hand Gesture Recognition
 
-A Python desktop application that detects and recognizes hand gestures using your webcam in real time.
+GestureAI is a Python-based desktop application that detects and recognizes hand gestures through a webcam in real time.
+
+Built using Python, OpenCV, MediaPipe and CustomTkinter, it provides an interactive interface for recognizing everyday hand gestures.
 
 ## Features
 
 - Real-time hand gesture recognition.
 - Webcam-based detection.
 - 14 supported gestures.
-- Interactive desktop interface built with CustomTkinter.
+- Interactive desktop interface using CustomTkinter.
 - Live camera preview and detection results.
-- Adjustable camera and detection settings.
-- No account, database, or backend required.
-- All recognition happens locally on your computer.
+- Adjustable camera and detection confidence settings.
+- No account, database or backend required.
+- Webcam processing happens locally on your computer.
 
 ## Supported Gestures
 
@@ -32,36 +34,37 @@ A Python desktop application that detects and recognizes hand gestures using you
 
 ## Requirements
 
-- Python 3.12 recommended
-- A working webcam
-- Internet connection for initial installation
+- Python 3.12 (recommended).
+- Windows 10/11 or Linux.
+- Working webcam.
+- Internet connection for initial installation.
 
 ## Installation Guide
 
 ### Step 1 – Download the Project
 
-Open a terminal and run:
+Open a terminal or command prompt.
 
 ```bash
-git clone https://github.com/KrupaMohan/Indian-Sign-Language-ISL--recognition-and-translation.git
-```
-
-Enter the project folder:
-
-```bash
-cd Indian-Sign-Language-ISL--recognition-and-translation
+git clone https://github.com/anmolbh13/GestureAI.git
+cd GestureAI
 ```
 
 ### Step 2 – Create a Virtual Environment
 
-**Windows:**
+**Windows (Command Prompt / PowerShell):**
 
-```bash
+```powershell
 py -3.12 -m venv venv
+```
+
+Activate it:
+
+```powershell
 venv\Scripts\activate
 ```
 
-**Linux:**
+**Linux (Ubuntu and other distributions):**
 
 ```bash
 python3.12 -m venv venv
@@ -70,22 +73,27 @@ source venv/bin/activate
 
 ### Step 3 – Install Dependencies
 
-Install all required Python packages with one command:
+First, upgrade pip:
 
 ```bash
 python -m pip install --upgrade pip
+```
+
+Install all project dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-This automatically installs the dependencies required by GestureAI.
+**Linux additional system packages:**
 
-### Step 4 – Launch the Application
+On Ubuntu/Debian, install the following if they are missing:
 
 ```bash
-python ui.py
+sudo apt update
+sudo apt install python3-tk libgl1 libglib2.0-0
 ```
 
-Allow webcam access if your operating system requests permission.
 ### Step 4 – Launch GestureAI
 
 Run:
@@ -94,7 +102,7 @@ Run:
 python ui.py
 ```
 
-The application should open and allow you to start webcam-based gesture recognition.
+The application should open. Start the webcam from the application interface to begin gesture recognition.
 
 ## Project Structure
 
@@ -103,48 +111,70 @@ GestureAI/
 │
 ├── ui.py
 ├── gesture_app.py
-├── assets/
-│   └── gestures/
-│       ├── thumbs_up.png
-│       ├── thumbs_down.png
-│       ├── ok.png
-│       ├── peace.png
-│       ├── open_palm.png
-│       ├── pointing.png
-│       ├── fist.png
-│       ├── rock.png
-│       ├── pinch.png
-│       ├── three.png
-│       ├── four.png
-│       ├── shaka.png
-│       ├── finger_heart.png
-│       └── crossed_fingers.png
+├── requirements.txt
+├── README.md
+├── .gitignore
 │
-└── README.md
+└── assets/
+    └── gestures/
+        ├── thumbs_up.png
+        ├── thumbs_down.png
+        ├── ok.png
+        ├── peace.png
+        ├── open_palm.png
+        ├── pointing.png
+        ├── fist.png
+        ├── rock.png
+        ├── pinch.png
+        ├── three.png
+        ├── four.png
+        ├── shaka.png
+        ├── finger_heart.png
+        └── crossed_fingers.png
 ```
 
 ## Troubleshooting
 
-**1. Webcam not opening**
+### 1. Webcam Not Opening
 
 - Check that your webcam is connected.
 - Close other applications using the webcam.
-- Check camera permissions.
+- Check camera permissions in your operating system.
+- Try another camera index in Settings.
 
-**2. ModuleNotFoundError**
+### 2. ModuleNotFoundError
 
-Make sure your virtual environment is activated and install the dependencies again.
+Make sure your virtual environment is activated.
 
-**3. Gestures detected incorrectly**
+Run:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Gesture Recognition Is Incorrect
 
 - Keep your hand visible inside the camera frame.
-- Use good lighting.
+- Use sufficient lighting.
 - Keep your palm facing the camera.
 - Avoid placing multiple hands in the frame.
 
+### 4. Tkinter Not Found (Linux)
+
+Run:
+
+```bash
+sudo apt install python3-tk
+```
+
 ## Privacy
 
-GestureAI processes webcam frames locally. It does not require a backend or database and does not upload webcam footage to a server.
+GestureAI processes webcam frames locally on your computer.
+
+- No user accounts.
+- No database.
+- No backend server.
+- No webcam footage uploaded to a server.
 
 ## License
 
