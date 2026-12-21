@@ -7,3 +7,23 @@ __pycache__/
 .idea/
 .vscode/
 test_env/
+
+# Old ISL project files
+app.py
+api.py
+gesture_app.py
+model_analysis.py
+predict.py
+realtime_detection.py
+speech_to_isl.py
+text_splitter.py
+text_to_isl.py
+train_model.py
+translator.py
+variables.py
+model.h5
+X_train.npy
+x_train.npy
+y_train.npy
+static/
+templates/

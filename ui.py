@@ -97,6 +97,7 @@ def distance(a, b):
 
 
 
+
 def recognize_gesture(hand):
 
     lm = hand.landmark
@@ -112,7 +113,7 @@ def recognize_gesture(hand):
     if palm < 0.001:
         return "UNKNOWN"
 
-    # Detect extended fingers
+    # Finger extension
     index = dist(8, 0) > dist(6, 0) * 1.12
     middle = dist(12, 0) > dist(10, 0) * 1.12
     ring = dist(16, 0) > dist(14, 0) * 1.10
@@ -120,11 +121,12 @@ def recognize_gesture(hand):
 
     fingers = [index, middle, ring, pinky]
 
-    # Improved thumb detection using palm direction
+    # Thumb direction
     ax = lm[5].x - lm[17].x
     ay = lm[5].y - lm[17].y
-
     axis_length = math.hypot(ax, ay)
+
+    thumb_extended = False
 
     if axis_length > 0:
         ux = ax / axis_length
@@ -136,13 +138,11 @@ def recognize_gesture(hand):
         )
 
         thumb_extended = thumb_extension > palm * 0.12
-    else:
-        thumb_extended = False
 
-    # Thumb and index touching
+    # Thumb/index proximity
     thumb_index_touch = dist(4, 8) < palm * 0.40
 
-    # Crossed index and middle fingers
+    # Crossed fingers
     mcp_difference = lm[5].x - lm[9].x
     tip_difference = lm[8].x - lm[12].x
 
@@ -160,10 +160,6 @@ def recognize_gesture(hand):
     if thumb_index_touch and middle and ring and pinky:
         return "OK"
 
-    # Finger heart
-    if thumb_index_touch and not middle and not ring and not pinky:
-        return "FINGER HEART"
-
     # Shaka
     if thumb_extended and pinky and not index and not middle and not ring:
         return "SHAKA"
@@ -172,21 +168,33 @@ def recognize_gesture(hand):
     if index and pinky and not middle and not ring:
         return "ROCK"
 
-    # Thumbs up / down
+    # Thumbs up/down
     if thumb_extended and not any(fingers):
         if lm[4].y < lm[3].y:
             return "THUMBS UP"
         return "THUMBS DOWN"
 
-    # Fist
-    if not any(fingers) and not thumb_extended:
+    # Fist: all four fingers folded.
+    # Thumb position alone should not turn it into Finger Heart.
+    if not any(fingers):
         return "FIST"
 
-    # Four: four fingers extended, thumb folded
+    # Finger Heart: require index finger to be folded
+    # and thumb/index tips close, with remaining fingers folded.
+    if (
+        not index
+        and not middle
+        and not ring
+        and not pinky
+        and thumb_index_touch
+    ):
+        return "FINGER HEART"
+
+    # Four
     if all(fingers) and not thumb_extended:
         return "FOUR"
 
-    # Open palm: four fingers and thumb extended
+    # Open palm
     if all(fingers) and thumb_extended:
         return "OPEN PALM"
 
@@ -203,6 +211,7 @@ def recognize_gesture(hand):
         return "THREE"
 
     return "UNKNOWN"
+
 
 
 
